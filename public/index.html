@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 OTA Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 ESP32 OTA Admin Panel</h1>
+      <div class="status-bar">
+        <div class="status-item">
+          <span class="status-label">Backend:</span>
+          <span id="backend-status" class="status-badge">●</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">MQTT:</span>
+          <span id="mqtt-status" class="status-badge">●</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="card">
+      <h2>📤 Upload New Firmware</h2>
+      
+      <form id="upload-form">
+        <div class="form-group">
+          <label for="firmware-file">Firmware Binary (.bin)</label>
+          <input type="file" id="firmware-file" accept=".bin" required>
+          <small>Max size: 5MB</small>
+        </div>
+
+        <div class="form-group">
+          <label for="version">Version (Semantic Versioning)</label>
+          <input 
+            type="text" 
+            id="version" 
+            placeholder="e.g., 1.0.0" 
+            pattern="\d+\.\d+\.\d+" 
+            required
+          >
+          <small>Format: MAJOR.MINOR.PATCH (e.g., 1.2.3)</small>
+        </div>
+
+        <div class="form-group">
+          <label for="release-notes">Release Notes (Optional)</label>
+          <textarea 
+            id="release-notes" 
+            rows="4" 
+            placeholder="What's new in this version..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="upload-btn">
+          Upload Firmware
+        </button>
+      </form>
+
+      <div id="upload-progress" class="progress-container" style="display: none;">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-text">Uploading...</p>
+      </div>
+
+      <div id="upload-message" class="message"></div>
+    </section>
+
+    <!-- Version List Section -->
+    <section class="card">
+      <div class="section-header">
+        <h2>📋 Firmware Versions</h2>
+        <button class="btn btn-secondary" id="refresh-btn">Refresh</button>
+      </div>
+
+      <div id="versions-container">
+        <div class="loading">Loading versions...</div>
+      </div>
+    </section>
+
+    <!-- Device Management Section -->
+    <section class="card">
+      <div class="section-header">
+        <h2>📱 Device Management</h2>
+        <button class="btn btn-secondary" id="refresh-devices-btn">Refresh</button>
+      </div>
+
+      <div class="form-group">
+        <label for="device-id">Device ID</label>
+        <input 
+          type="text" 
+          id="device-id" 
+          placeholder="e.g., GPS001"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="ota-version">Target Version</label>
+        <select id="ota-version">
+          <option value="">Latest version</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-success" id="trigger-ota-btn">
+          Trigger OTA Update
+        </button>
+        <button class="btn btn-danger" id="cancel-ota-btn">
+          Cancel OTA
+        </button>
+      </div>
+
+      <div id="ota-message" class="message"></div>
+
+      <!-- Tracked Devices -->
+      <div id="devices-container">
+        <h3>Tracked Devices</h3>
+        <div id="devices-list">
+          <div class="loading">Loading devices...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for confirmations -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-message"></p>
+      <div class="button-group">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
